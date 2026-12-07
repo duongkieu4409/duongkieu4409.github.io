@@ -68,5 +68,12 @@
   "link": "https://duongkieu4409.github.io/phim-tat/tao-ma-qr.shortcut",
   "mota": "Chia sẻ link hoặc chữ, hoặc chạy với chữ đã sao chép, mã QR lưu vào Ảnh.",
   "ngay": "2026-12-07"
+ },
+ {
+  "ten": "Phím tắt Đọc mã QR trong ảnh",
+  "loai": "phim-tat",
+  "link": "https://duongkieu4409.github.io/phim-tat/doc-ma-qr.shortcut",
+  "mota": "Chia sẻ ảnh có mã QR (ảnh người khác gửi, ảnh chụp màn hình), nội dung được chép sẵn, nếu là link thì hỏi có mở không.",
+  "ngay": "2026-12-07"
  }
 ]
