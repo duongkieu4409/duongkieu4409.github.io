@@ -47,5 +47,12 @@
     "link": "https://phien-dich-y-te.vercel.app",
     "mota": "Phiên dịch Nhật - Việt khi đi khám thai: bác sĩ nói tiếng Nhật thì app đọc tiếng Việt, mẹ nói tiếng Việt thì app đọc tiếng Nhật. Có tab Chăm con với số khẩn cấp và lịch.",
     "ngay": "2026-12-07"
+  },
+  {
+    "ten": "Thủ tục ở Nhật",
+    "loai": "web",
+    "link": "https://duongkieu4409.github.io/nencho/",
+    "mota": "Hướng dẫn người Việt ở Nhật làm giấy tờ: 年末調整, 確定申告, visa, kaigo, đời sống. Điền từng ô trên mẫu thật, có hỏi đáp.",
+    "ngay": "2026-12-07"
   }
 ]
