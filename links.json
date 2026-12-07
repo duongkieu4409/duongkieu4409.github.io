@@ -1,4 +1,23 @@
 [
-  {"ten": "Tải TikTok", "loai": "web", "link": "https://duongkieu4409.github.io/tai-tiktok/", "mota": "Tải video và ảnh TikTok không logo, lưu vào Ảnh.", "ngay": "2026-12-07"},
-  {"ten": "Phím tắt Tải video", "loai": "phim-tat", "link": "https://duongkieu4409.github.io/tai-tiktok/phim-tat/tai-video.shortcut", "mota": "Chia sẻ video TikTok hoặc chạy với link đã sao chép, video vào thẳng Ảnh.", "ngay": "2026-12-07"}
+ {
+  "ten": "Tải TikTok",
+  "loai": "web",
+  "link": "https://duongkieu4409.github.io/tai-tiktok/",
+  "mota": "Tải video và ảnh TikTok không logo, lưu vào Ảnh.",
+  "ngay": "2026-12-07"
+ },
+ {
+  "ten": "Phím tắt Tải video",
+  "loai": "phim-tat",
+  "link": "https://duongkieu4409.github.io/tai-tiktok/phim-tat/tai-video.shortcut",
+  "mota": "Chia sẻ video TikTok hoặc chạy với link đã sao chép, video vào thẳng Ảnh.",
+  "ngay": "2026-12-07"
+ },
+ {
+  "ten": "Phím tắt PDF sang Ảnh",
+  "loai": "phim-tat",
+  "link": "https://duongkieu4409.github.io/phim-tat/pdf-sang-anh.shortcut",
+  "mota": "Chia sẻ file PDF vào phím tắt, mỗi trang thành một ảnh JPEG trong Ảnh.",
+  "ngay": "2026-12-07"
+ }
 ]
