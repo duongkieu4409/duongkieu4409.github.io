@@ -19,7 +19,7 @@ input:focus{outline:2px solid var(--web);border-color:transparent}
 .tabs{display:flex;gap:8px;margin:12px 0 18px;overflow-x:auto}
 .tabs button{flex:none;font:500 14px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer;min-height:40px}
 .tabs button.on{background:var(--ink);color:#000;border-color:var(--ink)}
-.it{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.it{cursor:pointer;display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
 .dot{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:15px;color:#000}
 .tx{flex:1;min-width:0}
 .tx a{color:var(--ink);font-weight:600;text-decoration:none;font-size:17px}
@@ -50,14 +50,15 @@ function tabs(){
 function draw(){
   const s=q.value.trim().toLowerCase();
   const r=all.filter(x=>(tab==='tat-ca'||x.loai===tab)&&(!s||(x.ten+' '+x.mota).toLowerCase().includes(s)));
-  list.innerHTML=r.length?r.map(x=>{const t=L[x.loai]||L.khac;return `<div class="it">
+  list.innerHTML=r.length?r.map(x=>{const t=L[x.loai]||L.khac;const h=x.loai==='phim-tat'?'cai.html?u='+encodeURIComponent(x.link)+'&t='+encodeURIComponent(x.ten):x.link;return `<div class="it" data-h="${esc(h)}">
     <div class="dot" style="background:${t[1]}">${t[2]}</div>
-    <div class="tx"><a href="${esc(x.link)}">${esc(x.ten)}</a><p>${esc(x.mota)}</p><small>${t[0]} · ${esc(x.ngay)}</small></div>
+    <div class="tx"><a href="${esc(h)}">${esc(x.ten)}</a><p>${esc(x.mota)}</p><small>${t[0]} · ${esc(x.ngay)}</small></div>
     <button class="cp" data-l="${esc(x.link)}">Chép link</button></div>`}).join(''):'<p class="empty">Không có mục nào.</p>';
 }
 tabsEl.onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.k;tabs();draw()};
 q.oninput=draw;
-list.onclick=async e=>{const b=e.target.closest('.cp');if(!b)return;
+list.onclick=async e=>{const b=e.target.closest('.cp');
+  if(!b){const it=e.target.closest('.it');if(it&&!e.target.closest('a'))location.href=it.dataset.h;return}
   try{await navigator.clipboard.writeText(b.dataset.l);b.textContent='Đã chép'}catch{b.textContent='Lỗi'}
   setTimeout(()=>b.textContent='Chép link',1500)};
 fetch('links.json?'+Date.now()).then(r=>r.json()).then(d=>{all=d.sort((a,b)=>(b.ngay||'').localeCompare(a.ngay||''));tabs();draw()})

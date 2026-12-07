@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111">
+<title>Thêm phím tắt</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111;color:#f5f5f5;font:16px/1.5 -apple-system,system-ui,sans-serif;padding:max(20px,env(safe-area-inset-top)) 16px 40px}
+main{max-width:460px;margin:0 auto}
+a.back{color:#9a9a9f;text-decoration:none;font-size:15px}
+h1{font-size:26px;margin:14px 0 4px}
+p{color:#9a9a9f;margin:0 0 20px}
+.btn{display:block;text-align:center;font-weight:600;font-size:17px;padding:16px;border-radius:14px;text-decoration:none;margin-bottom:10px}
+.go{background:#bf8bff;color:#000}
+.dl{background:#2c2c2e;color:#f5f5f5}
+ol{color:#9a9a9f;font-size:14px;padding-left:20px;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">‹ Kho</a>
+<h1 id="t">Phím tắt</h1>
+<p>Bấm nút dưới, app Phím tắt sẽ mở ra. Bạn xem các bước rồi bấm "Thêm phím tắt".</p>
+<a class="btn go" id="go" href="#">Thêm vào Phím tắt</a>
+<a class="btn dl" id="dl" href="#">Tải file về (cách dự phòng)</a>
+<ol>
+<li>Nếu nút tím không mở app: bấm "Tải file về".</li>
+<li>Mở app Tệp, vào Duyệt, chọn Tải về, chạm vào file .shortcut.</li>
+<li>Bấm "Thêm phím tắt".</li>
+</ol>
+</main>
+<script>
+{
+const p=new URLSearchParams(location.search);
+const u=p.get('u')||'',t=p.get('t')||'Phím tắt';
+let abs='';try{abs=new URL(u,location.href).href}catch{}
+document.getElementById('t').textContent=t;
+document.title=t;
+if(/^https:\/\//.test(abs)){
+  document.getElementById('go').href='shortcuts://import-shortcut?url='+encodeURIComponent(abs)+'&name='+encodeURIComponent(t);
+  document.getElementById('dl').href=abs;
+}
+}
+</script>
+</body>
+</html>
