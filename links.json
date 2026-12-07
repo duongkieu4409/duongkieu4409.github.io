@@ -1,58 +1,72 @@
 [
-  {
-    "ten": "Bản Tin 60S (Edit Video)",
-    "loai": "web",
-    "link": "https://edit-video-rose.vercel.app/",
-    "mota": "Web làm video và ảnh tin tức Nhật, tự đăng Facebook, TikTok, Story, lồng tiếng, phụ đề.",
-    "ngay": "2026-12-07"
-  },
-  {
-    "ten": "Tải TikTok",
-    "loai": "web",
-    "link": "https://duongkieu4409.github.io/tai-tiktok/",
-    "mota": "Tải video và ảnh TikTok không logo, lưu vào Ảnh.",
-    "ngay": "2026-12-07"
-  },
-  {
-    "ten": "Phím tắt Tải video",
-    "loai": "phim-tat",
-    "link": "https://duongkieu4409.github.io/tai-tiktok/phim-tat/tai-video.shortcut",
-    "mota": "Chia sẻ video TikTok hoặc chạy với link đã sao chép, video vào thẳng Ảnh.",
-    "ngay": "2026-12-07"
-  },
-  {
-    "ten": "Phím tắt PDF sang Ảnh",
-    "loai": "phim-tat",
-    "link": "https://duongkieu4409.github.io/phim-tat/pdf-sang-anh.shortcut",
-    "mota": "Chia sẻ file PDF vào phím tắt, mỗi trang thành một ảnh JPEG trong Ảnh.",
-    "ngay": "2026-12-07"
-  },
-  {
-    "ten": "Ảnh thẻ",
-    "loai": "web",
-    "link": "https://duongkieu4409.github.io/anh-the/",
-    "mota": "Làm ảnh thẻ: tách nền, xoá mụn, mịn da, thay vest, cỡ 2×3 đến 3,5×4,5, xuất khổ in 10×15.",
-    "ngay": "2026-12-07"
-  },
-  {
-    "ten": "Đọc Nhật Mỗi Ngày",
-    "loai": "web",
-    "link": "https://duongkieu4409.github.io/doc-nhat/",
-    "mota": "Đọc tiếng Nhật N5 đến N1: chạm từ xem nghĩa, bôi đen tô câu, xem video có phụ đề, đọc hiểu kiểu đề JLPT. Mỗi sáng có bài mới.",
-    "ngay": "2026-12-07"
-  },
-  {
-    "ten": "Phiên Dịch Y Tế",
-    "loai": "web",
-    "link": "https://phien-dich-y-te.vercel.app",
-    "mota": "Phiên dịch Nhật - Việt khi đi khám thai: bác sĩ nói tiếng Nhật thì app đọc tiếng Việt, mẹ nói tiếng Việt thì app đọc tiếng Nhật. Có tab Chăm con với số khẩn cấp và lịch.",
-    "ngay": "2026-12-07"
-  },
-  {
-    "ten": "Thủ tục ở Nhật",
-    "loai": "web",
-    "link": "https://duongkieu4409.github.io/nencho/",
-    "mota": "Hướng dẫn người Việt ở Nhật làm giấy tờ: 年末調整, 確定申告, visa, kaigo, đời sống. Điền từng ô trên mẫu thật, có hỏi đáp.",
-    "ngay": "2026-12-07"
-  }
+ {
+  "ten": "Bản Tin 60S (Edit Video)",
+  "loai": "web",
+  "link": "https://edit-video-rose.vercel.app/",
+  "mota": "Web làm video và ảnh tin tức Nhật, tự đăng Facebook, TikTok, Story, lồng tiếng, phụ đề.",
+  "ngay": "2026-12-07"
+ },
+ {
+  "ten": "Tải TikTok",
+  "loai": "web",
+  "link": "https://duongkieu4409.github.io/tai-tiktok/",
+  "mota": "Tải video và ảnh TikTok không logo, lưu vào Ảnh.",
+  "ngay": "2026-12-07"
+ },
+ {
+  "ten": "Phím tắt Tải video",
+  "loai": "phim-tat",
+  "link": "https://duongkieu4409.github.io/tai-tiktok/phim-tat/tai-video.shortcut",
+  "mota": "Chia sẻ video TikTok hoặc chạy với link đã sao chép, video vào thẳng Ảnh.",
+  "ngay": "2026-12-07"
+ },
+ {
+  "ten": "Phím tắt PDF sang Ảnh",
+  "loai": "phim-tat",
+  "link": "https://duongkieu4409.github.io/phim-tat/pdf-sang-anh.shortcut",
+  "mota": "Chia sẻ file PDF vào phím tắt, mỗi trang thành một ảnh JPEG trong Ảnh.",
+  "ngay": "2026-12-07"
+ },
+ {
+  "ten": "Ảnh thẻ",
+  "loai": "web",
+  "link": "https://duongkieu4409.github.io/anh-the/",
+  "mota": "Làm ảnh thẻ: tách nền, xoá mụn, mịn da, thay vest, cỡ 2×3 đến 3,5×4,5, xuất khổ in 10×15.",
+  "ngay": "2026-12-07"
+ },
+ {
+  "ten": "Đọc Nhật Mỗi Ngày",
+  "loai": "web",
+  "link": "https://duongkieu4409.github.io/doc-nhat/",
+  "mota": "Đọc tiếng Nhật N5 đến N1: chạm từ xem nghĩa, bôi đen tô câu, xem video có phụ đề, đọc hiểu kiểu đề JLPT. Mỗi sáng có bài mới.",
+  "ngay": "2026-12-07"
+ },
+ {
+  "ten": "Phiên Dịch Y Tế",
+  "loai": "web",
+  "link": "https://phien-dich-y-te.vercel.app",
+  "mota": "Phiên dịch Nhật - Việt khi đi khám thai: bác sĩ nói tiếng Nhật thì app đọc tiếng Việt, mẹ nói tiếng Việt thì app đọc tiếng Nhật. Có tab Chăm con với số khẩn cấp và lịch.",
+  "ngay": "2026-12-07"
+ },
+ {
+  "ten": "Thủ tục ở Nhật",
+  "loai": "web",
+  "link": "https://duongkieu4409.github.io/nencho/",
+  "mota": "Hướng dẫn người Việt ở Nhật làm giấy tờ: 年末調整, 確定申告, visa, kaigo, đời sống. Điền từng ô trên mẫu thật, có hỏi đáp.",
+  "ngay": "2026-12-07"
+ },
+ {
+  "ten": "Phím tắt Dịch sang Tiếng Việt",
+  "loai": "phim-tat",
+  "link": "https://duongkieu4409.github.io/phim-tat/dich-tieng-viet.shortcut",
+  "mota": "Bôi đen chữ, hoặc chia sẻ ảnh, PDF có chữ nước ngoài, bản dịch tiếng Việt hiện ra và được chép sẵn.",
+  "ngay": "2026-12-07"
+ },
+ {
+  "ten": "Phím tắt Tạo mã QR",
+  "loai": "phim-tat",
+  "link": "https://duongkieu4409.github.io/phim-tat/tao-ma-qr.shortcut",
+  "mota": "Chia sẻ link hoặc chữ, hoặc chạy với chữ đã sao chép, mã QR lưu vào Ảnh.",
+  "ngay": "2026-12-07"
+ }
 ]
