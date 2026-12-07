@@ -22,13 +22,11 @@ ol{color:#9a9a9f;font-size:14px;padding-left:20px;margin-top:24px}
 <main>
 <a class="back" href="./">‹ Kho</a>
 <h1 id="t">Phím tắt</h1>
-<p>Bấm nút dưới, app Phím tắt sẽ mở ra. Bạn xem các bước rồi bấm "Thêm phím tắt".</p>
-<a class="btn go" id="go" href="#">Thêm vào Phím tắt</a>
-<a class="btn dl" id="dl" href="#">Tải file về (cách dự phòng)</a>
-<ol>
-<li>Nếu nút tím không mở app: bấm "Tải file về".</li>
-<li>Mở app Tệp, vào Duyệt, chọn Tải về, chạm vào file .shortcut.</li>
-<li>Bấm "Thêm phím tắt".</li>
+<p>Làm 3 bước, mất khoảng 10 giây.</p>
+<a class="btn go" id="dl" href="#">1. Tải phím tắt về máy</a>
+<ol start="2" style="font-size:16px;color:#f5f5f5">
+<li>Mở app <b>Tệp</b> → <b>Duyệt</b> → <b>Tải về</b>, chạm vào file <b>.shortcut</b> vừa tải.</li>
+<li>App Phím tắt mở ra, bấm <b>Thêm phím tắt</b>.</li>
 </ol>
 </main>
 <script>
@@ -39,7 +37,6 @@ let abs='';try{abs=new URL(u,location.href).href}catch{}
 document.getElementById('t').textContent=t;
 document.title=t;
 if(/^https:\/\//.test(abs)){
-  document.getElementById('go').href='shortcuts://import-shortcut?url='+encodeURIComponent(abs)+'&name='+encodeURIComponent(t);
   document.getElementById('dl').href=abs;
 }
 }
