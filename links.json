@@ -1,5 +1,12 @@
 [
   {
+    "ten": "Phím tắt Ghi âm",
+    "loai": "phim-tat",
+    "link": "https://duongkieu4409.github.io/phim-tat/ghi-am.shortcut",
+    "mota": "Bấm là ghi âm bằng micro, bấm Xong để dừng, file đặt tên theo ngày giờ, lưu vào Tệp > iCloud Drive > Shortcuts > Ghi am.",
+    "ngay": "2026-12-08"
+  },
+  {
     "ten": "Đọc mã QR",
     "loai": "web",
     "link": "https://duongkieu4409.github.io/doc-qr/",
