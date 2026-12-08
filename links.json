@@ -89,5 +89,12 @@
     "link": "https://duongkieu4409.github.io/phim-tat/doc-ma-qr.shortcut",
     "mota": "Bấm Chia sẻ ở ảnh có mã QR, chọn phím tắt này, web mở ra và đọc mã.",
     "ngay": "2026-12-07"
+  },
+  {
+    "ten": "Làm nét ảnh",
+    "loai": "web",
+    "link": "https://duongkieu4409.github.io/lam-net-anh/",
+    "mota": "Làm nét, phóng to ảnh x2/x4 bằng AI chạy ngay trong trình duyệt, miễn phí",
+    "ngay": "2026-12-09"
   }
 ]
