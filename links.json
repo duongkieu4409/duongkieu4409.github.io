@@ -28,11 +28,11 @@
     "ngay": "2026-12-07"
   },
   {
-    "ten": "Phím tắt Tải video",
+    "ten": "Phím tắt Tải video (TikTok, Facebook)",
     "loai": "phim-tat",
     "link": "https://duongkieu4409.github.io/tai-tiktok/phim-tat/tai-video.shortcut",
-    "mota": "Chia sẻ video TikTok hoặc chạy với link đã sao chép, video vào thẳng Ảnh.",
-    "ngay": "2026-12-07"
+    "mota": "TikTok: chia sẻ hoặc chép link. Facebook: mở video trong Safari đã đăng nhập, Chia sẻ > Tải video. Video vào thẳng Ảnh.",
+    "ngay": "2026-12-09"
   },
   {
     "ten": "Phím tắt PDF sang Ảnh",
