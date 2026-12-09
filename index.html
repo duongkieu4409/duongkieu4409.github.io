@@ -5,63 +5,252 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kho">
-<meta name="theme-color" content="#111">
+<meta name="theme-color" content="#09090b">
 <title>Kho của tôi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#111;--card:#1c1c1e;--line:#2c2c2e;--ink:#f5f5f5;--mute:#9a9a9f;--web:#25f4ee;--pt:#bf8bff;--khac:#ffd60a}
+/* 1. Dark Bento */
+body{
+  --tx:#f4f4f5;--mut:#a1a1aa;--dim:#71717a;
+  --sur:rgba(17,17,20,.9);--sur-h:#17171c;--bd:rgba(255,255,255,.08);--bd-h:rgba(255,255,255,.2);
+  --bar:rgba(9,9,11,.8);--chip:rgba(255,255,255,.06);--line:rgba(255,255,255,.06);
+  --on-bg:#fff;--on-tx:#09090b;
+  --r:16px;--rc:12px;--ri:8px;--rb:6px;--blur:none;--shadow:none;
+  --web-tx:#6ee7b7;--web-bg:rgba(16,185,129,.15);--web-bd:rgba(16,185,129,.3);
+  --pt-tx:#c4b5fd;--pt-bg:rgba(139,92,246,.15);--pt-bd:rgba(139,92,246,.3);
+  --kh-tx:#fcd34d;--kh-bg:rgba(245,158,11,.15);--kh-bd:rgba(245,158,11,.3);
+  --dot:#a78bfa;
+  background:#09090b;
+  background-image:radial-gradient(ellipse 60% 40% at 50% -10%,rgba(139,92,246,.14),transparent),radial-gradient(ellipse 50% 35% at 85% 10%,rgba(16,185,129,.09),transparent);
+  background-repeat:no-repeat;
+}
+/* 2. Apple Glass */
+body[data-t="glass"]{
+  --tx:#fff;--mut:rgba(255,255,255,.8);--dim:rgba(255,255,255,.62);
+  --sur:rgba(255,255,255,.13);--sur-h:rgba(255,255,255,.19);--bd:rgba(255,255,255,.25);--bd-h:rgba(255,255,255,.4);
+  --bar:rgba(15,23,42,.45);--chip:rgba(255,255,255,.15);--line:rgba(255,255,255,.15);
+  --on-bg:rgba(255,255,255,.94);--on-tx:#0f172a;
+  --r:24px;--rc:999px;--ri:999px;--rb:999px;--blur:blur(24px);--shadow:0 8px 32px rgba(0,0,0,.2);
+  --web-tx:#cffafe;--web-bg:rgba(34,211,238,.25);--web-bd:rgba(103,232,249,.4);
+  --pt-tx:#fce7f3;--pt-bg:rgba(244,114,182,.25);--pt-bd:rgba(249,168,212,.4);
+  --kh-tx:#fef3c7;--kh-bg:rgba(251,191,36,.25);--kh-bd:rgba(252,211,77,.4);
+  --dot:#67e8f9;
+  background:#0f172a;
+  background-image:radial-gradient(at 10% 10%,rgba(99,102,241,.45) 0,transparent 50%),radial-gradient(at 85% 15%,rgba(6,182,212,.4) 0,transparent 50%),radial-gradient(at 75% 85%,rgba(244,63,94,.35) 0,transparent 55%),radial-gradient(at 20% 85%,rgba(168,85,247,.4) 0,transparent 50%);
+  background-attachment:fixed;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,system-ui,sans-serif;padding:max(20px,env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
-main{max-width:640px;margin:0 auto}
-h1{font-size:30px;margin:8px 0 2px}
-.sub{color:var(--mute);margin:0 0 16px}
-input{width:100%;font-size:16px;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-input:focus{outline:2px solid var(--web);border-color:transparent}
-.tabs{display:flex;gap:8px;margin:12px 0 18px;overflow-x:auto}
-.tabs button{flex:none;font:500 14px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer;min-height:40px}
-.tabs button.on{background:var(--ink);color:#000;border-color:var(--ink)}
-.it{cursor:pointer;display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.dot{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:15px;color:#000}
-.tx{flex:1;min-width:0}
-.tx a{color:var(--ink);font-weight:600;text-decoration:none;font-size:17px}
-.tx p{margin:2px 0 0;color:var(--mute);font-size:14px}
-.tx small{color:#6e6e73;font-size:12px}
-.cp{flex:none;font:500 14px/1 inherit;font-family:inherit;padding:10px 12px;border-radius:10px;border:0;background:var(--line);color:var(--ink);cursor:pointer;min-height:40px}
-.empty{color:var(--mute);text-align:center;padding:40px 0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--tx);font:16px/1.5 Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--dot);outline-offset:2px}
+
+.bar{position:sticky;top:0;z-index:10;background:var(--bar);border-bottom:1px solid var(--bd);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);padding-top:env(safe-area-inset-top)}
+.bar>div{max-width:1024px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bar b{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.bar b i,.hero i{width:8px;height:8px;border-radius:50%;background:var(--dot)}
+.pills{display:flex;gap:6px}
+.pills button{border:1px solid transparent;background:var(--chip);color:var(--mut);font-size:12px;padding:8px 12px;border-radius:999px;white-space:nowrap;transition:.15s}
+.pills button.on{background:var(--on-bg);color:var(--on-tx);font-weight:600}
+
+main{max-width:1024px;margin:0 auto;padding:32px 16px calc(40px + env(safe-area-inset-bottom))}
+.hero{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:500;color:var(--mut);background:var(--chip);border:1px solid var(--bd);margin-bottom:12px}
+.hero i{width:6px;height:6px;background:#34d399}
+body[data-t="glass"] .hero i{background:#67e8f9}
+h1{font-size:clamp(30px,5vw,38px);line-height:1.15;font-weight:700;letter-spacing:-.025em;margin:0}
+.sub{color:var(--mut);margin:6px 0 28px}
+
+.box{background:var(--sur);border:1px solid var(--bd);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.search{position:relative;margin-bottom:16px}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--mut);pointer-events:none}
+.search input{width:100%;padding:14px 64px 14px 46px;border-radius:var(--r);outline:0;transition:.15s;-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:var(--dim)}
+.search input:focus{border-color:var(--bd-h)}
+.search input::-webkit-search-cancel-button{display:none}
+.search kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:500 11px/1 Inter,sans-serif;padding:6px 8px;border-radius:var(--ri);background:var(--chip);border:1px solid var(--bd);color:var(--mut)}
+@media(hover:none){.search kbd{display:none}}
+
+.tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
+.seg{display:inline-flex;padding:4px;border-radius:var(--rc);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;display:inline-flex;align-items:center;gap:8px;border:0;background:none;color:var(--mut);font-size:14px;font-weight:500;padding:7px 14px;min-height:36px;border-radius:var(--ri);transition:.15s}
+.seg button:hover{color:var(--tx)}
+.seg button.on{background:var(--on-bg);color:var(--on-tx)}
+.seg button u{text-decoration:none;font-size:11px;padding:2px 6px;border-radius:var(--rb);background:var(--chip)}
+.seg button.on u{background:rgba(9,9,11,.12)}
+.seg button i{width:8px;height:8px;border-radius:50%}
+.right{display:flex;gap:8px;align-items:center}
+select{padding:8px 30px 8px 14px;min-height:44px;border-radius:var(--rc);font-size:14px;outline:0;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23fff' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+select option{color:#111}
+.view button{padding:8px;min-height:36px;justify-content:center}
+.view button.on{background:var(--chip);color:var(--tx)}
+body[data-t="glass"] .view button.on{background:var(--on-bg);color:var(--on-tx)}
+.view svg,.btn svg{width:16px;height:16px}
+
+.list{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:768px){.list.grid{grid-template-columns:1fr 1fr}}
+.card{border-radius:var(--r);padding:20px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow);transition:background .2s,border-color .2s;animation:up .24s cubic-bezier(.16,1,.3,1) both;min-width:0}
+.card:hover{background:var(--sur-h);border-color:var(--bd-h)}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.card{animation:none}}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ico{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:var(--rc);border:1px solid}
+body[data-t="glass"] .ico{border-radius:16px}
+.ico svg{width:20px;height:20px}
+.badge{display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;border-radius:var(--rb);border:1px solid}
+.web{color:var(--web-tx);background:var(--web-bg);border-color:var(--web-bd)}
+.phim-tat{color:var(--pt-tx);background:var(--pt-bg);border-color:var(--pt-bd)}
+.khac{color:var(--kh-tx);background:var(--kh-bg);border-color:var(--kh-bd)}
+.date{font-size:11px;color:var(--dim);margin-top:3px}
+.card h2{font-size:16px;font-weight:600;line-height:1.35;margin:0}
+.card h2 a{color:inherit;text-decoration:none}
+.card p{margin:6px 0 0;font-size:14px;line-height:1.6;color:var(--mut)}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.url{font-size:11px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.acts{display:flex;gap:8px;flex:none}
+.btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:8px 13px;min-height:40px;border-radius:var(--rc);border:1px solid var(--bd);background:var(--chip);color:var(--tx);text-decoration:none;transition:.15s}
+.btn:hover{background:var(--sur-h)}
+.btn.go{background:var(--on-bg);color:var(--on-tx);border-color:transparent}
+.btn.go:hover{opacity:.88}
+
+/* danh sách */
+.list:not(.grid){gap:12px}
+@media(min-width:640px){
+  .list:not(.grid) .card{flex-direction:row;align-items:center;gap:16px;padding:16px}
+  .list:not(.grid) .foot{margin:0;padding:0;border:0;flex:none}
+  .list:not(.grid) .url{display:none}
+  .list:not(.grid) .head{margin-bottom:8px}
+}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:56px 16px;border:1px dashed var(--bd);border-radius:var(--r)}
+footer{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-size:12px;color:var(--dim);text-align:right}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,8px);opacity:0;pointer-events:none;transition:.2s;background:rgba(24,24,27,.95);border:1px solid var(--bd-h);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:500;max-width:calc(100vw - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:480px){.bar b span{display:none}.url{display:none}.foot{justify-content:flex-end}}
 </style>
 </head>
 <body>
+<div class="bar"><div>
+  <b><i></i><span>Giao diện:</span></b>
+  <div class="pills" id="pills">
+    <button data-t="bento">1. Dark Bento</button>
+    <button data-t="glass">2. Apple Glass</button>
+  </div>
+</div></div>
 <main>
-<h1>Kho của tôi</h1>
-<p class="sub">Mọi web, phím tắt Claude làm cho tôi.</p>
-<input id="q" type="search" placeholder="Tìm theo tên..." autocomplete="off">
-<div class="tabs" id="tabs"></div>
-<div id="list"><p class="empty">Đang tải...</p></div>
+  <div class="hero"><i></i><span id="heroTx"></span></div>
+  <h1>Kho của tôi</h1>
+  <p class="sub">Mọi web, phím tắt Claude làm cho tôi.</p>
+
+  <div class="search">
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+    <input class="box" id="q" type="search" placeholder="Tìm theo tên..." autocomplete="off" aria-label="Tìm theo tên">
+    <kbd>⌘K</kbd>
+  </div>
+
+  <div class="tools">
+    <div class="seg box" id="tabs" role="tablist"></div>
+    <div class="right">
+      <select class="box" id="sort" aria-label="Sắp xếp">
+        <option value="moi">Mới nhất</option>
+        <option value="cu">Cũ nhất</option>
+        <option value="az">Tên A → Z</option>
+      </select>
+      <div class="seg box view" id="view">
+        <button data-v="grid" title="Dạng lưới" aria-label="Dạng lưới"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></button>
+        <button data-v="list" title="Dạng danh sách" aria-label="Dạng danh sách"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="list grid" id="list"><p class="empty">Đang tải...</p></div>
+  <footer id="stats"></footer>
 </main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 {
-const L={web:['Web','var(--web)','W'],'phim-tat':['Phím tắt','var(--pt)','P'],khac:['Khác','var(--khac)','K']};
+const IC={
+  web:'<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.500 5.600 12 3z"/></svg>',
+  'phim-tat':'<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.750 13.500l10.500-11.250L12 10.500h8.250L9.750 21.750 12 13.500H3.750z"/></svg>',
+  khac:'<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.500 6H5.250A2.250 2.250 0 003 8.250v10.500A2.250 2.250 0 005.250 21h10.500A2.250 2.250 0 0018 18.750V10.500M21 3l-10.500 10.500M21 3h-5.250M21 3v5.250"/></svg>'
+};
+const L={web:'Web','phim-tat':'Phím tắt',khac:'Khác'};
+const TEN={bento:'Dark Bento',glass:'Apple Glass'};
+const CP='<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let all=[],tab='tat-ca';
-const tabsEl=document.getElementById('tabs'),list=document.getElementById('list'),q=document.getElementById('q');
+const $=id=>document.getElementById(id);
+const luu=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const doc=k=>{try{return localStorage.getItem(k)}catch{return null}};
+
+let all=[],tab='tat-ca',view=doc('kho_view')==='list'?'list':'grid',theme=doc('kho_theme')==='glass'?'glass':'bento';
+const q=$('q'),list=$('list'),tabsEl=$('tabs'),sort=$('sort');
+
+function setTheme(t){
+  theme=t;luu('kho_theme',t);
+  document.body.dataset.t=t;
+  $('heroTx').textContent='Bộ sưu tập cá nhân · '+TEN[t];
+  document.querySelector('meta[name=theme-color]').content=t==='glass'?'#1e1b4b':'#09090b';
+  document.querySelectorAll('#pills button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+}
+function setView(v){
+  view=v;luu('kho_view',v);
+  list.classList.toggle('grid',v==='grid');
+  document.querySelectorAll('#view button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+}
 function tabs(){
-  const keys=['tat-ca',...Object.keys(L).filter(k=>all.some(x=>x.loai===k))];
-  tabsEl.innerHTML=keys.map(k=>`<button data-k="${k}" class="${k===tab?'on':''}">${k==='tat-ca'?'Tất cả ('+all.length+')':L[k][0]}</button>`).join('');
+  const keys=['tat-ca',...Object.keys(L).filter(k=>all.some(x=>(L[x.loai]?x.loai:'khac')===k))];
+  tabsEl.innerHTML=keys.map(k=>{
+    const n=k==='tat-ca'?all.length:all.filter(x=>(L[x.loai]?x.loai:'khac')===k).length;
+    const dot=k==='tat-ca'?'':`<i style="background:var(--${k==='web'?'web':k==='khac'?'kh':'pt'}-tx)"></i>`;
+    return `<button role="tab" data-k="${k}" class="${k===tab?'on':''}">${dot}${k==='tat-ca'?'Tất cả':L[k]}<u>${n}</u></button>`}).join('');
 }
 function draw(){
   const s=q.value.trim().toLowerCase();
-  const r=all.filter(x=>(tab==='tat-ca'||x.loai===tab)&&(!s||(x.ten+' '+x.mota).toLowerCase().includes(s)));
-  list.innerHTML=r.length?r.map(x=>{const t=L[x.loai]||L.khac;const h=x.loai==='phim-tat'?'cai.html?u='+encodeURIComponent(x.link)+'&t='+encodeURIComponent(x.ten):x.link;return `<div class="it" data-h="${esc(h)}">
-    <div class="dot" style="background:${t[1]}">${t[2]}</div>
-    <div class="tx"><a href="${esc(h)}">${esc(x.ten)}</a><p>${esc(x.mota)}</p><small>${t[0]} · ${esc(x.ngay)}</small></div>
-    <button class="cp" data-l="${esc(x.link)}">Chép link</button></div>`}).join(''):'<p class="empty">Không có mục nào.</p>';
+  const r=all.filter(x=>(tab==='tat-ca'||(L[x.loai]?x.loai:'khac')===tab)&&(!s||(x.ten+' '+x.mota).toLowerCase().includes(s)));
+  const v=sort.value;
+  r.sort((a,b)=>v==='az'?a.ten.localeCompare(b.ten,'vi'):v==='cu'?(a.ngay||'').localeCompare(b.ngay||''):(b.ngay||'').localeCompare(a.ngay||''));
+  $('stats').textContent=all.length?`Hiển thị ${r.length} / ${all.length} mục`:'';
+  list.innerHTML=r.length?r.map((x,i)=>{
+    const k=L[x.loai]?x.loai:'khac';
+    const h=k==='phim-tat'?'cai.html?u='+encodeURIComponent(x.link)+'&t='+encodeURIComponent(x.ten):x.link;
+    return `<article class="card box" style="animation-delay:${Math.min(i*20,180)}ms">
+      <div>
+        <div class="head"><div class="ico ${k}">${IC[k]}</div><div><span class="badge ${k}">${L[k]}</span><div class="date">${esc(x.ngay)}</div></div></div>
+        <h2><a href="${esc(h)}">${esc(x.ten)}</a></h2>
+        <p>${esc(x.mota)}</p>
+      </div>
+      <div class="foot">
+        <span class="url" title="${esc(x.link)}">${esc(String(x.link).replace(/^https?:\/\//,''))}</span>
+        <div class="acts">
+          <button class="btn cp" data-l="${esc(x.link)}" data-n="${esc(x.ten)}">${CP}<span>Chép link</span></button>
+          <a class="btn go" href="${esc(h)}">Mở ${IC.khac}</a>
+        </div>
+      </div>
+    </article>`}).join(''):'<p class="empty">Không có mục nào.</p>';
 }
+let tm;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('show'),2200)}
+async function chep(s){
+  try{await navigator.clipboard.writeText(s);return true}catch{}
+  const a=document.createElement('textarea');a.value=s;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch{}
+  a.remove();return ok;
+}
+
+$('pills').onclick=e=>{const b=e.target.closest('button');if(b)setTheme(b.dataset.t)};
+$('view').onclick=e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)};
 tabsEl.onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.k;tabs();draw()};
-q.oninput=draw;
-list.onclick=async e=>{const b=e.target.closest('.cp');
-  if(!b){const it=e.target.closest('.it');if(it&&!e.target.closest('a'))location.href=it.dataset.h;return}
-  try{await navigator.clipboard.writeText(b.dataset.l);b.textContent='Đã chép'}catch{b.textContent='Lỗi'}
-  setTimeout(()=>b.textContent='Chép link',1500)};
-fetch('links.json?'+Date.now()).then(r=>r.json()).then(d=>{all=d.sort((a,b)=>(b.ngay||'').localeCompare(a.ngay||''));tabs();draw()})
+q.oninput=draw;sort.onchange=draw;
+list.onclick=async e=>{const b=e.target.closest('.cp');if(!b)return;
+  const ok=await chep(b.dataset.l),sp=b.querySelector('span');
+  sp.textContent=ok?'Đã chép':'Lỗi';toast(ok?'Đã chép link "'+b.dataset.n+'"':'Không chép được link');
+  setTimeout(()=>sp.textContent='Chép link',1500)};
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();q.focus();q.select()}});
+
+setTheme(theme);setView(view);
+fetch('links.json?'+Date.now()).then(r=>r.json()).then(d=>{all=d;tabs();draw()})
   .catch(()=>list.innerHTML='<p class="empty">Không tải được danh sách.</p>');
 }
 </script>
