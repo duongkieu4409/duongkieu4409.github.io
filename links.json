@@ -103,5 +103,12 @@
     "link": "https://duongkieu4409.github.io/doc-nhat/mo-phong-quet.html",
     "mota": "7 màn hình: dán link, quét video, học từng câu kiểu Miraa",
     "ngay": "2026-12-10"
+  },
+  {
+    "ten": "Dựng vlog (mã nguồn)",
+    "loai": "khac",
+    "link": "https://github.com/duongkieu4409/dung-vlog",
+    "mota": "Bộ máy tự dựng vlog từ video quay thô, chạy trên máy Mac. Bấm đúp file Mo web dung vlog.command để mở.",
+    "ngay": "2026-12-10"
   }
 ]
