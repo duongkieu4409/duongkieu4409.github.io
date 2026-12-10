@@ -110,5 +110,12 @@
     "link": "https://duongkieu4409.github.io/doc-nhat/#quet",
     "mota": "Dán link YouTube, TikTok, trang báo có video, ra bài học có phụ đề, nghĩa, nhại theo, nghe chép",
     "ngay": "2026-12-10"
+  },
+  {
+    "ten": "Dựng vlog gia đình",
+    "loai": "web",
+    "link": "https://dung-vlog.vercel.app/vlog",
+    "mota": "Chọn video trong Google Drive, web tự cắt cảnh hỏng, thêm phụ đề, xuất bản 16:9 và 9:16",
+    "ngay": "2026-12-10"
   }
 ]
