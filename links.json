@@ -110,5 +110,12 @@
     "link": "https://github.com/duongkieu4409/dung-vlog",
     "mota": "Bộ máy tự dựng vlog từ video quay thô, chạy trên máy Mac. Bấm đúp file Mo web dung vlog.command để mở.",
     "ngay": "2026-12-10"
+  },
+  {
+    "ten": "Đọc Nhật: Quét video",
+    "loai": "web",
+    "link": "https://duongkieu4409.github.io/doc-nhat/#quet",
+    "mota": "Dán link YouTube, TikTok, trang báo có video, ra bài học có phụ đề, nghĩa, nhại theo, nghe chép",
+    "ngay": "2026-12-10"
   }
 ]
