@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mô phỏng SMC Valid Pullback</title>
+<style>
+:root{--bg:#131722;--panel:#1b202d;--line:#2c3343;--tx:#e4e7ee;--mut:#9aa3b5;--acc:#5b9cff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1240px;margin:auto;padding:20px 16px 40px}h1{font-size:21px;margin:0 0 2px}p{margin:0}.mut{color:var(--mut)}
+button,select,input{font:inherit;color:var(--tx);background:var(--panel);border:1px solid var(--line);border-radius:7px;min-height:38px;padding:0 12px}
+button{cursor:pointer}button:hover{border-color:#51607d}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+button[aria-pressed=true]{background:#24406f;border-color:var(--acc)}button:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#tabs{margin:16px 0 10px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;margin-top:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+#wrap{position:relative;background:#0f131c;border:1px solid var(--line);border-radius:10px;overflow:hidden}svg{display:block;width:100%}
+#leg{position:absolute;left:10px;top:10px;font-size:12px;background:#131722d9;border:1px solid var(--line);border-radius:6px;padding:6px 9px;pointer-events:none;line-height:1.55}
+#leg i{display:inline-block;width:16px;text-align:center;font-style:normal;margin-right:5px;font-weight:700}
+#now{margin:10px 0;min-height:70px;border-left:3px solid var(--acc);border-radius:0 8px 8px 0}#now b{display:block}
+input[type=range]{flex:1;min-width:120px;padding:0;border:0;background:none;accent-color:var(--acc)}
+h2{font-size:15px;margin:0 0 8px}.f{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0}.f select,.f input{width:142px;min-height:34px}
+.c{display:flex;gap:9px;align-items:center;min-height:32px;cursor:pointer}.c input{width:17px;height:17px;min-height:0;accent-color:var(--acc)}
+hr{border:0;border-top:1px solid var(--line);margin:12px 0}ol{margin:0;padding:0;list-style:none;max-height:230px;overflow:auto}
+li button{width:100%;text-align:left;border:0;background:none;padding:5px 8px;min-height:0;border-radius:5px;font-size:14px}li button:hover{background:#252c3c}li.on button{background:#24406f}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}#leg{font-size:11px;padding:4px 7px}}
+</style></head><body><main>
+<h1>Mô phỏng SMC Valid Pullback</h1>
+<p class="mut">Nến ở đây là dữ liệu mẫu tự tạo, giá không lấy từ thị trường. Mỗi bước tương ứng một nến đã đóng.</p>
+<div class="row" id="tabs"></div>
+<p id="desc"></p>
+<div class="grid"><section>
+<div id="wrap"><svg id="s" role="img" aria-label="Biểu đồ nến mô phỏng"></svg><div id="leg"></div></div>
+<div class="row" id="key" style="margin-top:8px;font-size:13px;gap:4px 16px"></div>
+<div class="card" id="now" aria-live="polite"></div>
+<div class="row"><button id="prev">Lùi</button><button id="play">Chạy</button><button id="next">Tiến</button><input type="range" id="sl" min="1" aria-label="Chọn nến"><span id="cnt" class="mut"></span></div>
+<div class="card" style="margin-top:12px"><h2>Nhật ký từng nến</h2><ol id="log"></ol></div>
+</section><aside class="card">
+<h2>Chiều nến mẫu</h2><div class="row"><button data-dir="1">Tăng</button><button data-dir="-1">Giảm</button></div><hr>
+<h2>Cài đặt chỉ báo</h2>
+<label class="f">biasMode<select id="bias"><option>Auto<option>Bullish<option>Bearish</select></label>
+<label class="f">Nến phá 2 phía<select id="outside"><option value="a">a. Valid<option value="b">b. Invalid<option value="c">c. Ghi OB, chờ</select></label>
+<label class="f">eqTolPoints<input id="tol" type="number" min="0" step="0.1" value="2"></label>
+<label class="f">Đơn vị<select id="unit"><option>Tick<option>ATR</select></label>
+<p class="mut" style="font-size:13px">1 tick của nến mẫu = 0.1</p><hr>
+<label class="c"><input type="checkbox" id="vp" checked>showValidPullback</label>
+<label class="c"><input type="checkbox" id="ivp" checked>showInvalidPullback</label>
+<label class="c"><input type="checkbox" id="lines" checked>showLegLines</label>
+<label class="c"><input type="checkbox" id="mx" checked>showMaxPullback</label>
+<label class="c"><input type="checkbox" id="rf" checked>Biên nến tham chiếu</label>
+<p class="mut" style="font-size:13px;margin-top:6px">Chỉ báo thật mặc định tắt showInvalidPullback. Biên nến tham chiếu chỉ có ở trang này.</p>
+</aside></div></main>
+<script src="engine.js"></script>
+<script>
+const $=q=>document.querySelector(q),{run,scenes,flipBars}=SMC;
+// {t} đỉnh, {b} đáy, {T}/{B} viết hoa, {d} tăng, đổi theo chiều đang xem
+const tabs=[
+['valid','Hợp lệ','Nến 4 chỉ quét râu qua {b} nến 3 rồi đóng cửa cùng màu với nhịp {d}. Vẫn là Valid Pullback, vì màu nến không được xét.'],
+['inside','Inside bar','Nến 6 phá {b} nến 5 nhưng chưa phá {b} nến 3, nên chưa hợp lệ. Nến 3 vẫn là nến tham chiếu cho đến khi nến 7 phá {b} của nó.'],
+['equal','{T} bằng nhau','{T} nến 4 và nến 5 ngang {t} nến 3 trong dung sai 2 tick, {b} nến 3 chưa bị phá. Cả đoạn được gộp thành một nhịp {d}.'],
+['outside','Phá hai phía','Nến 4 phá cả {t} lẫn {b} nến 3. Đổi ô "Nến phá 2 phía" để so ba cách xử lý.'],
+['flip','Đổi xu hướng','Nến 7 quét râu qua {b} hồi ở nến 4 rồi đóng cửa quay lại, xu hướng giữ nguyên. Nến 9 đóng cửa vượt mức đó nên Auto đổi chiều.'],
+['mix','Tổng hợp','70 nến có đủ các trường hợp, dùng để xem chỉ báo trông thế nào trên chart dài.']];
+let cur='valid',dir=1,k=1,timer=null,bars,res;
+const words=s=>{const w=dir>0?['đỉnh','đáy','tăng']:['đáy','đỉnh','giảm'],U=x=>x[0].toUpperCase()+x.slice(1);return s.replace(/{t}/g,w[0]).replace(/{b}/g,w[1]).replace(/{d}/g,w[2]).replace(/{T}/g,U(w[0])).replace(/{B}/g,U(w[1]))};
+const C={up:'#26a69a',dn:'#ef5350',imp:'#d5d9e2',cor:'#35c9e0',vu:'#5b9cff',vd:'#ff9f43',mx:'#ffd54a',iv:'#ff4d4d',fl:'#c58bff',ob:'#ffd54a'};
+const name={ref:'Khởi đầu',imp:'Impulse',vp:'Valid Pullback',ivp:'Invalid Pullback',ob:'Outside bar',pull:'Hồi sâu thêm',end:'Hết nhịp hồi',wait:'Chờ',flip:'Đổi xu hướng'};
+function load(){stop();bars=dir>0?scenes[cur]:flipBars(scenes[cur]);k=bars.length;$('#sl').max=k;draw()}
+function stop(){clearInterval(timer);timer=null;$('#play').textContent='Chạy'}
+function draw(){
+ const tol=Math.max(0,parseFloat($('#tol').value)||0);
+ res=run(bars.slice(0,k),{bias:$('#bias').value,outside:$('#outside').value,tol,unit:$('#unit').value});
+ $('#tabs').innerHTML=tabs.map(t=>`<button data-tab="${t[0]}" aria-pressed="${t[0]===cur}">${words(t[1])}</button>`).join('');
+ document.querySelectorAll('[data-dir]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.dir===dir));
+ $('#desc').textContent=words(tabs.find(t=>t[0]===cur)[2]);
+ const W=$('#wrap').clientWidth,HH=W<560?360:460,T=70,Bt=54,R=48,n=bars.length,step=(W-R-16)/n,cw=Math.max(2,Math.min(26,step*.62));
+ const hi=Math.max(...bars.map(b=>b.h)),lo=Math.min(...bars.map(b=>b.l)),x=i=>10+step*(i+.5),y=p=>T+(hi-p)/(hi-lo)*(HH-T-Bt),big=step>17;
+ let g='';const ln=(x1,y1,x2,y2,c,w=1,d='')=>g+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''}/>`;
+ const tx=(X,Y,t,c,s=12,w=700,a='middle')=>g+=`<text x="${X}" y="${Y}" fill="${c}" font-size="${s}" font-weight="${w}" text-anchor="${a}" paint-order="stroke" stroke="#0f131c" stroke-width="3">${t}</text>`;
+ for(let i=0;i<5;i++){const p=lo+(hi-lo)*i/4;ln(0,y(p),W-R,y(p),'#1e2433');tx(W-6,y(p)+4,p.toFixed(1),'#9aa3b5',11,400,'end')}
+ res.flips.forEach(f=>{ln(x(f.i),44,x(f.i),HH-22,C.fl,1,'2 4');tx(Math.min(W-R-30,Math.max(34,x(f.i))),HH-8-0,f.d>0?'Bias tăng':'Bias giảm',C.fl,11)});
+ for(let i=0;i<k;i++){const b=bars[i],c=b.c>=b.o?C.up:C.dn;ln(x(i),y(b.h),x(i),y(b.l),c,1.4);g+=`<rect x="${x(i)-cw/2}" y="${y(Math.max(b.o,b.c))}" width="${cw}" height="${Math.max(1.5,Math.abs(y(b.o)-y(b.c)))}" fill="${c}"/>`}
+ if(n<=20)for(let i=0;i<n;i++)tx(x(i),HH-24,i+1,i===k-1?'#fff':'#6f7a90',11,i===k-1?700:400);
+ if($('#rf').checked&&res.ref){const r=res.ref;[r.h,r.l].forEach(p=>ln(x(r.i),y(p),W-R,y(p),'#8f9bb3',1,'3 3'))}
+ if($('#lines').checked){
+  const P=res.piv;for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],f=biasAt(a,b);ln(x(a.i),y(a.p),x(b.i),y(b.p),f?C.imp:C.cor,2)}
+  const a=P[P.length-1];if(a&&res.live&&k>1)ln(x(a.i),y(a.p),x(res.live.i),y(res.live.p),res.phase==='impulse'?C.imp:C.cor,2,'7 5')}
+ const off=(i,s,o)=>s>0?y(bars[i].l)+o:y(bars[i].h)-o+8; // s>0: đặt dưới nến
+ if($('#ivp').checked)res.ivp.forEach(v=>{const Y=v.d>0?y(bars[v.i].h)-11:y(bars[v.i].l)+11;g+=`<circle cx="${x(v.i)}" cy="${Y}" r="3.5" fill="${C.iv}"/>`;if(big&&v.eq)tx(x(v.i),v.d>0?Y-8:Y+16,v.d>0?'EQH':'EQL',C.iv,11)});
+ res.obs.forEach(v=>tx(x(v.i),v.d>0?y(bars[v.i].h)-9:y(bars[v.i].l)+17,'OB',C.ob,11));
+ const vset={};if($('#vp').checked)res.vp.forEach(v=>{vset[v.i]=1;tx(x(v.i),off(v.i,v.d,17),'VP',v.d>0?C.vu:C.vd,big?13:11)});
+ if($('#mx').checked)res.maxs.forEach(m=>tx(x(m.i),off(m.i,m.d,(big?vset[m.i]:[-2,-1,0,1,2].some(j=>vset[m.i+j]))?32:17),big?'Max '+m.depth.toFixed(1):'Max',C.mx,11));
+ const s=$('#s');s.setAttribute('viewBox',`0 0 ${W} ${HH}`);s.style.height=HH+'px';s.innerHTML=g;
+ $('#leg').innerHTML=`<div>Bias: <b>${res.d>0?'Bullish':res.d<0?'Bearish':'chưa rõ'}</b></div>`;
+ $('#key').innerHTML=[[C.vu,'VP','hồi hợp lệ khi tăng'],[C.vd,'VP','hồi hợp lệ khi giảm'],[C.iv,'●','không hợp lệ'],[C.imp,'━','impulse'],[C.cor,'━','nhịp hồi'],[C.imp,'╌','đoạn tạm tính'],[C.mx,'Max','hồi sâu nhất'],[C.fl,'┊','đổi xu hướng']].map(a=>`<span><b style="color:${a[0]}">${a[1]}</b> ${a[2]}</span>`).join('');
+ const l=res.log[k-1];$('#now').innerHTML=`<b>Nến ${k}: ${name[l.kind]}</b>${l.text}`;
+ $('#sl').value=k;$('#cnt').textContent=`${k}/${n}`;$('#prev').disabled=k<=1;$('#next').disabled=k>=n;
+ $('#log').innerHTML=res.log.map(e=>`<li class="${e.i===k-1?'on':''}"><button data-k="${e.i+1}">${e.i+1}. ${e.text}</button></li>`).join('');
+ const o=$('#log'),li=o.querySelector('.on');if(li)o.scrollTop=li.offsetTop-o.offsetTop-90;
+}
+// Đoạn nối cùng chiều xu hướng tại nến cuối đoạn là impulse, ngược chiều là nhịp hồi
+function biasAt(a,b){const up=b.p>a.p;let d=res.flips.length?-res.flips[0].d:res.d;for(const f of res.flips)if(f.i<=b.i)d=f.d;return up===(d>0)}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.tab){cur=t.dataset.tab;load()}else if(t.dataset.dir){dir=+t.dataset.dir;load()}else if(t.dataset.k){stop();k=+t.dataset.k;draw()}});
+$('#prev').onclick=()=>{stop();k--;draw()};$('#next').onclick=()=>{stop();k++;draw()};$('#sl').oninput=e=>{stop();k=+e.target.value;draw()};
+$('#play').onclick=()=>{if(timer)return stop();if(k>=bars.length)k=1;draw();$('#play').textContent='Dừng';timer=setInterval(()=>{if(k>=bars.length)return stop();k++;draw()},cur==='mix'?300:1100)};
+document.querySelectorAll('aside select,aside input').forEach(e=>e.oninput=draw);addEventListener('resize',draw);load();
+</script></body></html>

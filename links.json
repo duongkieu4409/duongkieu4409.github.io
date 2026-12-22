@@ -159,5 +159,12 @@
     "link": "https://duongkieu4409.github.io/doc-nhat/#cau",
     "mota": "Luyện shadowing: phản xạ, sắc thái và cụm từ cố định",
     "ngay": "2026-12-20"
+  },
+  {
+    "ten": "Mô phỏng SMC Valid Pullback",
+    "loai": "web",
+    "link": "https://duongkieu4409.github.io/smc-pullback/",
+    "mota": "Bấm qua từng nến để xem Valid và Invalid Pullback, dùng duyệt luật trước khi viết chỉ báo TradingView",
+    "ngay": "2026-12-22"
   }
 ]
