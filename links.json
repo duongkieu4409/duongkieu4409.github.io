@@ -14,13 +14,6 @@
     "ngay": "2026-12-07"
   },
   {
-    "ten": "Bản Tin 60S (Edit Video)",
-    "loai": "web",
-    "link": "https://edit-video-rose.vercel.app/",
-    "mota": "Web làm video và ảnh tin tức Nhật, tự đăng Facebook, TikTok, Story, lồng tiếng, phụ đề.",
-    "ngay": "2026-12-07"
-  },
-  {
     "ten": "Tải TikTok",
     "loai": "web",
     "link": "https://duongkieu4409.github.io/tai-tiktok/",
@@ -105,34 +98,6 @@
     "ngay": "2026-12-10"
   },
   {
-    "ten": "Đọc Nhật: Quét video",
-    "loai": "web",
-    "link": "https://duongkieu4409.github.io/doc-nhat/#quet",
-    "mota": "Dán link YouTube, TikTok, trang báo có video, ra bài học có phụ đề, nghĩa, nhại theo, nghe chép",
-    "ngay": "2026-12-10"
-  },
-  {
-    "ten": "Dựng vlog gia đình",
-    "loai": "web",
-    "link": "https://dung-vlog.vercel.app/vlog",
-    "mota": "Chọn video trong Google Drive, web tự cắt cảnh hỏng, thêm phụ đề, xuất bản 16:9 và 9:16",
-    "ngay": "2026-12-10"
-  },
-  {
-    "ten": "Bộ hồ sơ: bố mẹ sang Nhật giúp chăm con",
-    "loai": "web",
-    "link": "https://duongkieu4409.github.io/nencho/hoso/",
-    "mota": "Checklist giấy tờ visa thăm thân, nhập thông tin một lần, tải thư mời, lịch trình, thư bảo lãnh, tờ khai visa đã điền sẵn và hướng dẫn điền cho bố mẹ.",
-    "ngay": "2026-12-12"
-  },
-  {
-    "ten": "Đọc Nhật: Từ vựng PDF",
-    "loai": "web",
-    "link": "https://duongkieu4409.github.io/doc-nhat/#pdf",
-    "mota": "Học từ JLPT N1, N2 mỗi ngày: in A4 từ vựng, luyện viết, ví dụ kaiwa, câu đã lưu và kiểm tra trên web",
-    "ngay": "2026-12-14"
-  },
-  {
     "ten": "Klipo (web làm video tin tức, tên mới của Edit Video)",
     "loai": "web",
     "link": "https://klipo-video.vercel.app/",
@@ -145,20 +110,6 @@
     "link": "https://docs.google.com/spreadsheets/d/1e5hBqWHOJNN8bYUVH07nBvU2jTlZM7Vf0PYVyTyUSVc/edit",
     "mota": "Sổ thu chi gia đình tự ghi từ email thẻ, phím tắt Apple Pay và file CSV; chỉ chủ Sheet mở được",
     "ngay": "2026-12-19"
-  },
-  {
-    "ten": "Đón bố mẹ sang Nhật chăm cháu",
-    "loai": "web",
-    "link": "https://duongkieu4409.github.io/nencho/hoso/don.html",
-    "mota": "Hồ sơ visa thăm thân cho 3 người, 2 bộ nộp ở TP.HCM và Hà Nội: checklist, mẫu đơn, cách điền, lý do mời và lịch trình viết sẵn",
-    "ngay": "2026-12-19"
-  },
-  {
-    "ten": "Câu thông dụng N2, N1",
-    "loai": "web",
-    "link": "https://duongkieu4409.github.io/doc-nhat/#cau",
-    "mota": "Luyện shadowing: phản xạ, sắc thái và cụm từ cố định",
-    "ngay": "2026-12-20"
   },
   {
     "ten": "Mô phỏng SMC Valid Pullback",
