@@ -1,5 +1,12 @@
 [
   {
+    "ten": "Thủ Tục Ở Nhật (chat)",
+    "loai": "web",
+    "link": "https://duongkieu4409.github.io/nencho/hoso/thu-tuc.html",
+    "mota": "Hỏi từng câu, ra danh sách giấy và đơn đã điền sẵn để in. Có đổi visa và gia hạn visa.",
+    "ngay": "2026-12-27"
+  },
+  {
     "ten": "Klipo (web làm video tin tức, tên mới của Edit Video)",
     "loai": "web",
     "link": "https://klipo-video.vercel.app/",
