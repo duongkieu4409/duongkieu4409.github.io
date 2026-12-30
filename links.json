@@ -33,5 +33,12 @@
     "link": "https://duongkieu4409.github.io/duong-xanh/",
     "mota": "Tìm tàu ở Osaka, Kobe, Kyoto, Nara, Wakayama. Chỉ sân số mấy, line nào, đổi hãng ra sao, tàu nào không dừng và chuyến cuối.",
     "ngay": "2026-12-30"
+  },
+  {
+    "ten": "Vẽ Chart: tập vẽ và thử code Pine",
+    "loai": "web",
+    "link": "https://duongkieu4409.github.io/ve-chart/",
+    "mota": "Vẽ như TradingView, tua lại nến cũ, đặt lệnh giả, chạy code Pine và xem thắng thua. Nến cũ, không có giá trực tiếp.",
+    "ngay": "2026-12-30"
   }
 ]
