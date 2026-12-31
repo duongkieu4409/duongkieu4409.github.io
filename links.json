@@ -40,5 +40,12 @@
     "link": "https://duongkieu4409.github.io/ve-chart/",
     "mota": "Vẽ như TradingView, tua lại nến cũ, đặt lệnh giả, chạy code Pine và xem thắng thua. Nến cũ, không có giá trực tiếp.",
     "ngay": "2026-12-30"
+  },
+  {
+    "ten": "Sổ mẫu video 3D",
+    "loai": "web",
+    "link": "https://claude.ai/artifact/5aRZZQwFdkt6a1yqJqBGJy",
+    "mota": "Kiểu hình, cách giải thích, máy quay, chuyển cảnh, ánh sáng, chữ rút từ 6 video mẫu, có ảnh và mã để gọi. Chỉ mở được bằng tài khoản Claude của chủ kho.",
+    "ngay": "2026-12-31"
   }
 ]
